@@ -12,13 +12,18 @@ import me.accesodatos.hibernate.modelo.Modulo;
  * @author fperez
  */
 public class SimulacionMatriculacion {
-    
-    private static String modulosMatriculados[] = {"0486", "0488"};
+
+    private static String modulosMatriculados[] = {
+        "0483", // Sistemas informáticos
+        "0484", // Bases de datos
+        "0486", // Acceso a datos
+        "0488", // Desarrollo de interfaces
+        "0489" // Programación multimedia y dispositivos móviles
+    };
     private static String correoElectronicoAlumnoAMatricular = "carlos.mendoza@example.com";
-    
+
     public static void simulacionMatriculacion(String nombre_pu) {
 
-        
         MatriculacionServicio ms = new MatriculacionServicio(nombre_pu);
         Alumno alumno = ms.buscarAlumnoPorCorreo(correoElectronicoAlumnoAMatricular);
 

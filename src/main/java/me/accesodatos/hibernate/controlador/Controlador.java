@@ -20,6 +20,7 @@ import me.accesodatos.hibernate.modelo.Alumno;
 import me.accesodatos.hibernate.modelo.Modulo;
 import me.accesodatos.hibernate.utilidades.ImportarDatosAlumnos;
 import me.accesodatos.hibernate.utilidades.ImportarDatosModulos;
+import me.accesodatos.hibernate.modelo.Matricula;
 
 /**
  *
@@ -134,7 +135,7 @@ public class Controlador {
 
         msg = String.format("Lectura del fichero: %s", fichero.getAbsolutePath());
         LOGGER.info(msg);
-        
+
         List<Modulo> modulos = ImportarDatosModulos.leerFicheroDatos(fichero.getAbsolutePath());
 
         //Ingesta del fichero Alumnos en Base de Datos
@@ -142,8 +143,7 @@ public class Controlador {
         try (
                 // IMPORTANTE: Por simplicidad, NO se implementa in patron Singleton para EntityManagerFactory
                 EntityManagerFactory emf
-                = Persistence.createEntityManagerFactory(this.nombre_pu); 
-                EntityManager em = emf.createEntityManager();) {
+                = Persistence.createEntityManagerFactory(this.nombre_pu); EntityManager em = emf.createEntityManager();) {
 
             transaccion = em.getTransaction();
             transaccion.begin();
@@ -161,4 +161,41 @@ public class Controlador {
         }
     }
 
+    public void listarMatriculados() {
+
+        try (
+                EntityManagerFactory emf
+                = Persistence.createEntityManagerFactory(this.nombre_pu); EntityManager em = emf.createEntityManager()) {
+
+            List<Matricula> matriculas
+                    = em.createQuery("FROM Matricula", Matricula.class)
+                            .getResultList();
+
+            System.out.println("\n===== LISTADO DE MATRICULADOS =====");
+
+            if (matriculas.isEmpty()) {
+                System.out.println("No hay matrículas registradas.");
+                return;
+            }
+
+            for (Matricula matricula : matriculas) {
+
+                System.out.println("--------------------------------");
+
+                System.out.println("ID Matrícula: "
+                        + matricula.getMatriculaId());
+
+                System.out.println("Alumno: "
+                        + matricula.getAlumno().getNombre());
+
+                System.out.println("Módulo: "
+                        + matricula.getModuloFP().getNombreModulo());
+            }
+
+            System.out.println("--------------------------------");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

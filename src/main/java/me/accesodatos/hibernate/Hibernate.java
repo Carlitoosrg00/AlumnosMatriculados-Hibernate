@@ -61,6 +61,7 @@ public class Hibernate {
             System.out.println("=== Matriculación ===");
             System.out.println("20. Simulación de Matriculación");
             System.out.println("23. Borrar la tabla Matriculas");
+            System.out.println("24. Listar Matriculados");
             System.out.printf("%d. Salir\n", OPCION_SALIR);
 
             System.out.print("Elije una opción: ");
@@ -97,6 +98,10 @@ public class Hibernate {
                 case 23:
                     controlador.borrarDatos(true, "matriculas");
                     break;
+                case 24:
+                    controlador.listarMatriculados();
+                    break;
+
                 default:
                     System.out.println("Cerrando el programa");
             }
